@@ -1,6 +1,21 @@
-"use client";
-
 import Image from "next/image";
+import Link from "next/link";
+import EnquiryForm from "@/components/enquiry";
+
+export const metadata = {
+  title: "Free Paid Ads Strategy Call | AdVantage Growth",
+  description:
+    "Talk to AdVantage Growth about Meta Ads, Google Ads and lead generation funnels for your business. Book a free strategy call.",
+  alternates: { canonical: "/ads" },
+  openGraph: {
+    title: "Free Paid Ads Strategy Call | AdVantage Growth",
+    description:
+      "Talk to AdVantage Growth about Meta Ads, Google Ads and lead generation funnels for your business. Book a free strategy call.",
+    url: "/ads",
+    siteName: "AdVantage Growth",
+    type: "website",
+  },
+};
 
 export default function AdsPage() {
   return (
@@ -122,56 +137,26 @@ export default function AdsPage() {
             Get a clear action plan to scale your business with paid ads and funnels.
           </p>
 
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              const form = e.currentTarget;
-
-              const name = form.name.value;
-              const email = form.email.value;
-              const phone = form.phone.value;
-              const message = form.message.value;
-
-              fetch("https://formsubmit.co/ajax/bhavna.advantagegrowth@gmail.com", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  name,
-                  email,
-                  phone,
-                  message,
-                  _subject: "New Lead – Ads Landing Page",
-                  _captcha: "false",
-                }),
-              });
-
-              window.open(
-                `https://wa.me/917973888374?text=${encodeURIComponent(
-                  `Hi, I'm ${name}. Email: ${email}. Phone: ${phone}. ${message}`
-                )}`,
-                "_blank"
-              );
-
-              alert("Thanks! We'll contact you shortly.");
-              form.reset();
-            }}
+          <EnquiryForm
+            subject="New Lead – Ads Landing Page"
+            buttonLabel="Get My Free Strategy Call →"
+            buttonClassName="w-full bg-orange-500 hover:bg-orange-600 text-white py-5 rounded-lg text-xl font-bold"
             className="space-y-5"
           >
             <input name="name" required placeholder="Your Name" className="w-full border p-4 rounded-lg" />
             <input type="email" name="email" required placeholder="Your Email" className="w-full border p-4 rounded-lg" />
-            <input type="tel" name="phone" placeholder="Phone (optional)" className="w-full border p-4 rounded-lg" />
+            <input type="tel" name="phone" autoComplete="tel" placeholder="Phone (optional)" className="w-full border p-4 rounded-lg" />
             <textarea name="message" required placeholder="Tell us about your goals" rows="5" className="w-full border p-4 rounded-lg" />
-
-            <button type="submit" className="w-full bg-orange-500 hover:bg-orange-600 text-white py-5 rounded-lg text-xl font-bold">
-              Get My Free Strategy Call →
-            </button>
-          </form>
+          </EnquiryForm>
         </div>
       </section>
 
       {/* FOOTER */}
       <footer className="bg-black text-white py-8 text-center">
-        © 2026 Advantage Growth. All rights reserved.
+        © 2026 Advantage Growth. All rights reserved.{" "}
+        <Link href="/privacy" className="underline">
+          Privacy Policy
+        </Link>
       </footer>
 
     </main>

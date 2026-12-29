@@ -1,8 +1,9 @@
+import { SITE_URL } from "@/lib/site";
+
 export default function sitemap() {
   return [
-    {
-      url: "https://advantagegrowth.in",
-      lastModified: new Date(),
-    },
+    { url: `${SITE_URL}/` },
+    { url: `${SITE_URL}/ads` },
+    { url: `${SITE_URL}/privacy` },
   ];
 }

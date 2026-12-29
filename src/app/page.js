@@ -1,6 +1,21 @@
-"use client";
-
 import Image from "next/image";
+import Link from "next/link";
+import EnquiryForm from "@/components/enquiry";
+
+export const metadata = {
+  title: "Meta & Google Ads Agency | AdVantage Growth",
+  description:
+    "AdVantage Growth runs Meta and Google Ads for service-based businesses and growing brands that want consistent leads and sales. Book a free strategy call.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Meta & Google Ads Agency | AdVantage Growth",
+    description:
+      "AdVantage Growth runs Meta and Google Ads for service-based businesses and growing brands that want consistent leads and sales. Book a free strategy call.",
+    url: "/",
+    siteName: "AdVantage Growth",
+    type: "website",
+  },
+};
 
 export default function Page() {
   return (
@@ -133,49 +148,16 @@ export default function Page() {
       {/* CONTACT - Mobile Optimized Form */}
       <section id="contact" className="py-12 md:py-20 px-4 md:px-6 text-center bg-white">
         <h2 className="text-3xl md:text-4xl font-bold mb-4 md:mb-6">
-          Let's Talk Growth
+          Let&apos;s Talk Growth
         </h2>
         <p className="text-gray-600 mb-8 md:mb-10 max-w-2xl mx-auto text-sm md:text-base">
-          Book a free strategy call. We'll discuss your business goals and show you how paid advertising can drive measurable results.
+          Book a free strategy call. We&apos;ll discuss your business goals and show you how paid advertising can drive measurable results.
         </p>
 
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            const form = e.currentTarget;
-
-            const name = form.elements.name.value;
-            const email = form.elements.email.value;
-            const message = form.elements.message.value;
-
-            // Send email via FormSubmit (AJAX)
-            fetch("https://formsubmit.co/ajax/bhavna.advantagegrowth@gmail.com", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({
-                name,
-                email,
-                message,
-                _subject: "New Lead – AdVantage Growth",
-                _captcha: "false",
-              }),
-            });
-
-            // WhatsApp message
-            const whatsappMessage = `Hi, I'm ${name}. My email is ${email}. ${message}`;
-            window.open(
-              `https://wa.me/917973888374?text=${encodeURIComponent(
-                whatsappMessage
-              )}`,
-              "_blank",
-              "noopener,noreferrer"
-            );
-
-            alert("Thanks! We'll contact you shortly.");
-            form.reset();
-          }}
+        <EnquiryForm
+          subject="New Lead – AdVantage Growth"
+          buttonLabel="Get Your Free Strategy Call"
+          buttonClassName="w-full bg-black hover:bg-gray-800 text-white px-6 md:px-8 py-3 md:py-4 rounded-lg font-bold transition text-base md:text-lg"
           className="max-w-xl mx-auto space-y-4"
         >
           <input
@@ -194,6 +176,14 @@ export default function Page() {
             className="w-full border-2 border-gray-300 focus:border-orange-500 p-3 md:p-4 rounded-lg outline-none text-base"
           />
 
+          <input
+            type="tel"
+            name="phone"
+            autoComplete="tel"
+            placeholder="Phone (optional)"
+            className="w-full border-2 border-gray-300 focus:border-orange-500 p-3 md:p-4 rounded-lg outline-none text-base"
+          />
+
           <textarea
             name="message"
             required
@@ -201,14 +191,7 @@ export default function Page() {
             className="w-full border-2 border-gray-300 focus:border-orange-500 p-3 md:p-4 rounded-lg outline-none text-base"
             rows="4"
           />
-
-          <button
-            type="submit"
-            className="w-full bg-black hover:bg-gray-800 text-white px-6 md:px-8 py-3 md:py-4 rounded-lg font-bold transition text-base md:text-lg"
-          >
-            Get Your Free Strategy Call
-          </button>
-        </form>
+        </EnquiryForm>
       </section>
 
       {/* FOOTER */}
@@ -217,26 +200,10 @@ export default function Page() {
         <p className="text-xs md:text-sm text-gray-400">
           Performance-Driven Paid Advertising • Meta Ads • Google Ads • Lead Generation
         </p>
+        <Link href="/privacy" className="inline-block mt-3 text-xs md:text-sm text-gray-300 underline">
+          Privacy Policy
+        </Link>
       </footer>
-
-      {/* FLOATING WHATSAPP - Mobile Optimized */}
-      <a
-        href="https://wa.me/917973888374"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-4 right-4 md:bottom-6 md:right-6 bg-green-500 hover:bg-green-600 text-white p-3 md:p-4 rounded-full shadow-lg z-50"
-        aria-label="Chat on WhatsApp"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 32 32"
-          fill="currentColor"
-          className="w-6 h-6 md:w-7 md:h-7"
-        >
-          <path d="M16 2C8.3 2 2 8.3 2 16c0 2.5.7 4.9 1.9 7l-2 6.1 6.3-2c2 1.1 4.3 1.7 6.8 1.7 7.7 0 14-6.3 14-14S23.7 2 16 2z" />
-        </svg>
-      </a>
-
     </main>
   );
 }
